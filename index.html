@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasam Sanketh - Academic Progress Dashboard</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Explore the comprehensive B.Tech Computer Science Engineering academic progress, performance analytics, and professional profile of Rasam Sanketh.">
+  <meta name="keywords" content="Rasam Sanketh, Portfolio, B.Tech CSE, Academic Dashboard, JNTUH, Sreyas Institute, Computer Science Graduate">
+  <meta name="author" content="Rasam Sanketh">
+  
+  <!-- FontAwesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="profile-summary">
+        <div class="avatar-wrapper">
+          <!-- Premium Placeholder Avatar with First Initials -->
+          <img class="avatar" src="https://ui-avatars.com/api/?name=Rasam+Sanketh&background=0D1117&color=6366f1&size=128&bold=true" alt="Rasam Sanketh">
+        </div>
+        <h2 class="student-name">Rasam Sanketh</h2>
+        <span class="student-tag">B.Tech CSE Student</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <li class="nav-item active" data-tab="dashboard">
+          <button><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></button>
+        </li>
+        <li class="nav-item" data-tab="semesters">
+          <button><i class="fa-solid fa-graduation-cap"></i><span>Semesters</span></button>
+        </li>
+        <li class="nav-item" data-tab="analytics">
+          <button><i class="fa-solid fa-calculator"></i><span>Analytics</span></button>
+        </li>
+        <li class="nav-item" data-tab="profile">
+          <button><i class="fa-solid fa-user-tie"></i><span>Profile / Resume</span></button>
+        </li>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">v1.0.0</span>
+        <a href="https://github.com/rasamsanketh" target="_blank" class="github-link-btn" title="GitHub Profile">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header>
+        <div class="header-title">
+          <h1 id="page-title">Academic Progress</h1>
+          <p id="page-subtitle">Track SGPA, CGPA, and subject metrics from Semester 1 to 8</p>
+        </div>
+        <div class="header-meta">
+          <div class="meta-pill">
+            <i class="fa-solid fa-id-card"></i>
+            <span>22VE1A05Q3</span>
+          </div>
+          <div class="meta-pill">
+            <i class="fa-solid fa-award"></i>
+            <span>CGPA: 8.41</span>
+          </div>
+          <div class="meta-pill">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>0 Backlogs</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD OVERVIEW -->
+      <section id="dashboard" class="content-section active">
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card color-1">
+            <div class="metric-icon"><i class="fa-solid fa-star"></i></div>
+            <div class="metric-info">
+              <span class="metric-label">Overall CGPA</span>
+              <span class="metric-value">8.41</span>
+              <span class="metric-change up"><i class="fa-solid fa-arrow-trend-up"></i> Top 10% of Batch</span>
+            </div>
+          </div>
+          <div class="metric-card color-2">
+            <div class="metric-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="metric-info">
+              <span class="metric-label">Sems Completed</span>
+              <span class="metric-value">8 / 8</span>
+              <span class="metric-change neutral"><i class="fa-solid fa-check"></i> Graduated 2026</span>
+            </div>
+          </div>
+          <div class="metric-card color-3">
+            <div class="metric-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+            <div class="metric-info">
+              <span class="metric-label">Credits Earned</span>
+              <span class="metric-value">160.0</span>
+              <span class="metric-change up"><i class="fa-solid fa-circle-check"></i> 100% Completed</span>
+            </div>
+          </div>
+          <div class="metric-card color-4">
+            <div class="metric-icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <div class="metric-info">
+              <span class="metric-label">Consistency</span>
+              <span class="metric-value">High</span>
+              <span class="metric-change up"><i class="fa-solid fa-shield-heart"></i> Min SGPA: 7.80</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Academic Growth Trend</h3>
+                <span class="chart-subtitle">Comparison of SGPA vs Cumulative CGPA across 8 semesters</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="growthTrendChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Grade Distribution</h3>
+                <span class="chart-subtitle">Breakdown of letter grades achieved</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="gradeDistChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Consistency Analysis -->
+        <div class="consistency-row">
+          <div class="consistency-card">
+            <div class="analysis-block">
+              <h3 class="analysis-title"><i class="fa-solid fa-chart-line"></i> Performance Analysis</h3>
+              <p class="analysis-text">
+                Your academic progress displays a clear <strong>upward trajectory</strong>. Starting with an SGPA of <strong>7.80</strong> in Sem 1, you achieved your highest performance in Sem 4 (II-II) with a peak SGPA of <strong>8.75</strong>. Your semester grades remained highly consistent, maintaining a steady SGPA above <strong>8.15</strong> from the second semester onwards, leading to a strong final CGPA of <strong>8.41</strong>.
+              </p>
+            </div>
+            <div class="metric-highlights">
+              <div class="highlight-item">
+                <span class="highlight-val">8.75</span>
+                <span class="highlight-lbl">Peak SGPA (Sem 4)</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-val">7.80</span>
+                <span class="highlight-lbl">Start SGPA (Sem 1)</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-val">0.31</span>
+                <span class="highlight-lbl">Variance (Stable)</span>
+              </div>
+            </div>
+          </div>
+          <div class="consistency-card">
+            <div class="analysis-block">
+              <h3 class="analysis-title"><i class="fa-solid fa-bullseye"></i> Key Specialization Performance</h3>
+              <p class="analysis-text">
+                Analyzing the subject categories reveals substantial strength in <strong>Projects</strong> (where you consistently earned 'O' grades) and <strong>Programming / Core Computer Science</strong> (averaging A/A+). In laboratory courses, you consistently demonstrated excellent practical skills, obtaining 'O' and 'A+' grades in over 85% of your labs.
+              </p>
+            </div>
+            <div class="metric-highlights">
+              <div class="highlight-item" style="border-color: rgba(16, 185, 129, 0.3);">
+                <span class="highlight-val" style="color: var(--accent-success);">O / A+</span>
+                <span class="highlight-lbl">Lab Grades (88%)</span>
+              </div>
+              <div class="highlight-item" style="border-color: rgba(6, 182, 212, 0.3);">
+                <span class="highlight-val" style="color: var(--accent-secondary);">18.0</span>
+                <span class="highlight-lbl">Project Credits</span>
+              </div>
+              <div class="highlight-item" style="border-color: rgba(99, 102, 241, 0.3);">
+                <span class="highlight-val" style="color: var(--accent-primary);">8.58</span>
+                <span class="highlight-lbl">Core CS Avg GPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SEMESTER DETAILS -->
+      <section id="semesters" class="content-section">
+        <!-- Search and filters -->
+        <div class="filters-bar">
+          <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="course-search" class="search-input" placeholder="Search by Course Code or Course Title...">
+          </div>
+          <select id="category-filter" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="Core CS">Core Computer Science</option>
+            <option value="Programming">Programming</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Basic Sciences">Basic Sciences</option>
+            <option value="Engineering Sciences">Engineering Sciences</option>
+            <option value="Web Technologies">Web Technologies</option>
+            <option value="Projects">Projects</option>
+            <option value="Humanities">Humanities</option>
+          </select>
+          <select id="grade-filter" class="filter-select">
+            <option value="all">All Grades</option>
+            <option value="O">Grade O (Outstanding)</option>
+            <option value="A+">Grade A+ (Excellent)</option>
+            <option value="A">Grade A (Very Good)</option>
+            <option value="B+">Grade B+ (Good)</option>
+            <option value="B">Grade B (Above Avg)</option>
+            <option value="C">Grade C (Average)</option>
+          </select>
+        </div>
+
+        <!-- Dynamic Accordion list -->
+        <div class="semesters-accordion" id="semesters-accordion-list">
+          <!-- Will be dynamically populated by app.js -->
+        </div>
+      </section>
+
+      <!-- VIEW 3: ANALYTICS -->
+      <section id="analytics" class="content-section">
+        <div class="analytics-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Subject Categories Distribution</h3>
+                <span class="chart-subtitle">Average Grade Points obtained by academic category</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="categoryRadarChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Academic Load & Credit Accumulation</h3>
+                <span class="chart-subtitle">Credits accumulated semester-by-semester (Cumulative)</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="creditsBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Theory vs Laboratory Grades</h3>
+                <span class="chart-subtitle">Comparison of credit weights and average grade points</span>
+              </div>
+            </div>
+            <div class="chart-container" style="height: 250px;">
+              <canvas id="theoryVsLabChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title" style="margin-bottom: 1rem;"><i class="fa-solid fa-lightbulb"></i> Performance Insights</h3>
+            <div class="insight-list">
+              <div class="insight-item">
+                <i class="fa-solid fa-arrow-up-right-dots insight-icon"></i>
+                <div class="insight-content">
+                  <h4>Consistent Trajectory</h4>
+                  <p>Your GPA improved from 7.80 in Sem 1 to 8.53 in Sem 2, representing a 9.3% increase as you adapted to college-level academics.</p>
+                </div>
+              </div>
+              <div class="insight-item">
+                <i class="fa-solid fa-flask insight-icon"></i>
+                <div class="insight-content">
+                  <h4>Practical Skills Dominance</h4>
+                  <p>Your Laboratory GPA stands at a brilliant <strong>9.34</strong>, compared to a Theory GPA of <strong>8.18</strong>. This proves strong hands-on learning abilities.</p>
+                </div>
+              </div>
+              <div class="insight-item">
+                <i class="fa-solid fa-code insight-icon"></i>
+                <div class="insight-content">
+                  <h4>Specialization Alignment</h4>
+                  <p>With an average grade point of <strong>8.82</strong> in Web, Programming, and AI/ML courses, you show highly favorable capabilities for software development roles.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PROFILE / RESUME -->
+      <section id="profile" class="content-section">
+        <div class="profile-grid">
+          <!-- Sidebar Card -->
+          <div class="profile-card">
+            <img class="profile-avatar" src="https://ui-avatars.com/api/?name=Rasam+Sanketh&background=0D1117&color=6366f1&size=200&bold=true" alt="Rasam Sanketh">
+            <h2 class="profile-name" id="resume-name">Rasam Sanketh</h2>
+            <p class="profile-title" id="resume-title">Computer Science Engineering Student</p>
+            
+            <div class="profile-contacts" id="resume-contacts">
+              <!-- Will be populated dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Main Details -->
+          <div class="profile-details-wrapper">
+            <!-- Objective -->
+            <div class="details-card">
+              <h3 class="section-title"><i class="fa-solid fa-bullseye"></i> Career Objective</h3>
+              <p class="timeline-desc" id="resume-objective" style="font-size: 1rem; line-height: 1.6;"></p>
+            </div>
+
+            <!-- Skills -->
+            <div class="details-card">
+              <h3 class="section-title"><i class="fa-solid fa-laptop-code"></i> Technical Skills</h3>
+              <div class="skills-container" id="resume-skills">
+                <!-- Will be populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="details-card">
+              <h3 class="section-title"><i class="fa-solid fa-diagram-project"></i> Major Projects</h3>
+              <div class="projects-grid" id="resume-projects">
+                <!-- Will be populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="details-card">
+              <h3 class="section-title"><i class="fa-solid fa-briefcase"></i> Work Experience</h3>
+              <div class="experience-timeline" id="resume-experience">
+                <!-- Will be populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <!-- Education & Certificates -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div class="details-card">
+                <h3 class="section-title"><i class="fa-solid fa-user-graduate"></i> Education</h3>
+                <div class="education-timeline" id="resume-education">
+                  <!-- Will be populated dynamically by app.js -->
+                </div>
+              </div>
+              <div class="details-card">
+                <h3 class="section-title"><i class="fa-solid fa-certificate"></i> Certifications</h3>
+                <div class="certs-list" id="resume-certificates">
+                  <!-- Will be populated dynamically by app.js -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- LOAD DATA & LOGIC -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

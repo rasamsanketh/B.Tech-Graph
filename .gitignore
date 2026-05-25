@@ -1,0 +1,8 @@
+# Ignore sensitive PDF files containing personal results and raw resumes
+*.pdf
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+node_modules/
+.gemini/
